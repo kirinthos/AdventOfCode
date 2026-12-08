@@ -1,15 +1,25 @@
 package main
 
-import "context"
-import "fmt"
-import "flag"
-import "os"
+import (
+	"aoc/problem1"
+	"aoc/problem2"
+	"aoc/problem3"
+	"aoc/problem4"
+	"aoc/tools"
 
-import "github.com/google/subcommands"
+	"context"
+	"flag"
+	"fmt"
+	"os"
 
-type Solution interface {
-	One(string) string
-	Two(string) string
+	"github.com/google/subcommands"
+)
+
+var TypeRegistry = map[string]func() tools.Solution{
+	"1": func() tools.Solution { return &problem1.Problem1{} },
+	"2": func() tools.Solution { return &problem2.Problem2{} },
+	"3": func() tools.Solution { return &problem3.Problem3{} },
+	"4": func() tools.Solution { return &problem4.Problem4{} },
 }
 
 func main() {

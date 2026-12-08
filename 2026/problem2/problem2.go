@@ -1,6 +1,10 @@
-package main
+package problem2
 
-import "fmt"
+import (
+	"aoc/tools"
+
+	"fmt"
+)
 
 type Problem2 struct{}
 
@@ -17,7 +21,7 @@ func next(pos int, waypoint rune) int {
 	base := pos % 6
 	var v = 0
 	if n, ok := waypointMap[waypoint]; ok {
-		v = mod(n-base, 6)
+		v = tools.Mod(n-base, 6)
 		if v == 0 {
 			v = 6
 		}
@@ -54,17 +58,17 @@ func (p Problem2) Two(input string) string {
 	var base, n = 0, 0
 	for totalMoves >= 0 {
 		for i := 0; i < 6; i++ {
-			base = mod(pos, 6)
+			base = tools.Mod(pos, 6)
 			if i == 0 {
 				n = base
 			} else {
-				n = mod(base-i, 6)
+				n = tools.Mod(base-i, 6)
 			}
 			if moves[n] > 0 {
 				if i == 0 {
 					pos = pos + 6
 				} else {
-					pos = pos + mod(n-base, 6)
+					pos = pos + tools.Mod(n-base, 6)
 				}
 				moves[n]--
 				break

@@ -1,16 +1,18 @@
-package main
+package problem1
 
 import (
 	"fmt"
 	"strconv"
 	"strings"
+
+	"aoc/tools"
 )
 
 type Problem1 struct{}
 
 func parseDay1(input string) []int {
 	lines := strings.Split(input, "\n")
-	return Map(lines[:len(lines)-1], func(v string) int {
+	return tools.Map(lines[:len(lines)-1], func(v string) int {
 		num, err := strconv.Atoi(v)
 		if err != nil {
 			fmt.Printf("\nValue: %s\nError: %v\n", v, err)
@@ -44,7 +46,7 @@ func findNLargest(m map[int]int, n int) []int {
 		}
 	}
 
-	return Map(l, func(v struct {
+	return tools.Map(l, func(v struct {
 		value int
 		count int
 	}) int {
@@ -74,7 +76,7 @@ func findNSmallest(m map[int]int, n int) []int {
 		}
 	}
 
-	return Map(l, func(v struct {
+	return tools.Map(l, func(v struct {
 		value int
 		count int
 	}) int {
@@ -119,5 +121,3 @@ func (p Problem1) Two(input string) string {
 
 	return fmt.Sprintf("%d", product)
 }
-
-var problem1 Solution = Problem1{}
