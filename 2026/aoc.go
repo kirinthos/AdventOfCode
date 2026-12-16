@@ -5,6 +5,9 @@ import (
 	"aoc/problem2"
 	"aoc/problem3"
 	"aoc/problem4"
+	"aoc/problem5"
+	"aoc/problem6"
+	"aoc/problem7"
 	"aoc/tools"
 
 	"context"
@@ -20,6 +23,9 @@ var TypeRegistry = map[string]func() tools.Solution{
 	"2": func() tools.Solution { return &problem2.Problem2{} },
 	"3": func() tools.Solution { return &problem3.Problem3{} },
 	"4": func() tools.Solution { return &problem4.Problem4{} },
+	"5": func() tools.Solution { return &problem5.Problem5{} },
+	"6": func() tools.Solution { return &problem6.Problem6{} },
+	"7": func() tools.Solution { return &problem7.Problem7{} },
 }
 
 func main() {

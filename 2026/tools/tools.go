@@ -29,17 +29,15 @@ func AnyOf[T any](l []T, f func(T) bool) bool {
 }
 
 func BuildProblemPath(number string, example bool) string {
-	problemType := "problem"
 	if example {
-		problemType = "example"
+		return fmt.Sprintf("day%s.example1.txt", number)
+	} else {
+		return fmt.Sprintf("day%s.problem.txt", number)
 	}
-
-	t := "1"
-	return fmt.Sprintf("day%s.%s%s.txt", number, problemType, t)
 }
 
 func BuildProblemPathExample(number string, exampleNumber int) string {
-	return fmt.Sprintf("day%s.example%s.txt", number, exampleNumber)
+	return fmt.Sprintf("day%s.example%d.txt", number, exampleNumber)
 }
 
 func Mod(a, b int) int {

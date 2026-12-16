@@ -20,20 +20,22 @@ func parseDay(input string) []string {
 }
 
 func validStart(pattern string, barcode string) bool {
-	return strings.HasPrefix(barcode, pattern)
+	return validate(pattern, barcode[:len(pattern)])
 }
 
 func validate(pattern string, barcode string) bool {
-	l, start, end := len(pattern), 0, len(pattern)
+	//fmt.Printf("\nValidating pattern %s against barcode %s\n", pattern, barcode)
+	l := len(pattern)
+	pi := 0
 	// note: only works on ascii
-	for end <= len(barcode) {
-		if barcode[start:end] != pattern {
+	for bari := 0; bari < len(barcode); bari++ {
+		if barcode[bari] != '?' && barcode[bari] != pattern[pi] {
 			return false
 		}
-		start += l
-		end += l
+		pi = tools.Mod(pi+1, l)
 	}
-	return start == len(barcode)
+	//fmt.Printf("Pattern found [%s] for barcode [%s]\n", pattern, barcode)
+	return true
 }
 
 // One implements [Solution].
@@ -50,7 +52,15 @@ func (p Problem4) One(input string) string {
 			patterns = []string{string(line[0])}
 		}
 
-		for i := 1; i < len(line); i++ {
+	P:
+		for i := 0; i < len(line); i++ {
+			for _, p := range patterns {
+				if validate(p, line) {
+					total += len(p)
+					break P
+				}
+			}
+
 			// extend each pattern with every potential choice
 			// filter out those that are invalid
 			// examine if it solves the entire barcode, if so add len to total and break
@@ -64,14 +74,42 @@ func (p Problem4) One(input string) string {
 				}
 				return more
 			})
-
 		}
 	}
 
 	return fmt.Sprintf("%d", total)
 }
 
+func validateQuestion(pattern string, segment string) bool {
+	//fmt.Printf("Validating %s against %s\n", pattern, segment)
+	for i := 0; i < len(segment); i++ {
+		p, s := pattern[i], segment[i]
+		if p != '?' && s != '?' && p != s {
+			return false
+		}
+	}
+	return true
+}
+
 // Two implements [Solution].
-func (p Problem4) Two(string) string {
-	panic("unimplemented")
+func (p Problem4) Two(input string) string {
+	barcode := strings.Join(parseDay(input), "")
+	lb := len(barcode)
+
+P:
+	for i := 1; i < lb; i++ {
+		p := barcode[:i]
+		for segmentIndex := i; segmentIndex <= len(barcode); segmentIndex += i {
+			e := segmentIndex + i
+			if e >= lb {
+				e = lb
+			}
+			if !validateQuestion(p, barcode[segmentIndex:e]) {
+				continue P
+			}
+		}
+		return fmt.Sprintf("%d", i)
+	}
+
+	return "Fail."
 }
